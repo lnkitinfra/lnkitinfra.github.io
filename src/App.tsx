@@ -12,93 +12,85 @@ import { AMCPage } from './pages/AMCPage';
 import { AboutPage } from './pages/AboutPage';
 import { CaseStudiesPage } from './pages/CaseStudiesPage';
 import { ContactPage } from './pages/ContactPage';
+import { ROUTE_SEO, SITE_ORIGIN, routeToUrl } from './seo/routes';
 import './App.css';
 
+function readRouteFromWindow(): string {
+  const hash = window.location.hash || '';
+  if (hash.startsWith('#/')) {
+    return hash.slice(2) || 'home';
+  }
+  const cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  const search = window.location.search || '';
+  const fragment = hash && !hash.startsWith('#/') ? hash : '';
+  if (!cleanPath || cleanPath === 'index.html') {
+    return search || fragment ? `home${search}${fragment}` : 'home';
+  }
+  return `${cleanPath}${search}${fragment}`;
+}
+
 export function App() {
-  const [currentRoute, setCurrentRoute] = useState<string>(() => {
-    const hash = window.location.hash.replace(/^#\/?/, '');
-    return hash || 'home';
-  });
+  const [currentRoute, setCurrentRoute] = useState<string>(() => readRouteFromWindow());
 
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [quoteRequirement, setQuoteRequirement] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace(/^#\/?/, '');
-      setCurrentRoute(hash || 'home');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    const syncRoute = () => {
+      const next = readRouteFromWindow();
+      setCurrentRoute(next);
     };
 
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    // Upgrade legacy #/... hash URLs on live site to clean path URLs without full reload
+    if (window.location.hash.startsWith('#/')) {
+      const cleanUrl = routeToUrl(window.location.hash.slice(2));
+      window.history.replaceState({}, '', cleanUrl);
+    }
+
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('lnkit-navigate', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('lnkit-navigate', syncRoute);
+    };
   }, []);
 
-  // Dynamic SEO Title & Meta Management per route
+  // Dynamic SEO Title, Description & Canonical Management per route
   useEffect(() => {
-    const routeSeo: Record<string, { title: string; desc: string }> = {
-      home: {
-        title: 'LNK IT Infra | Office IT Infrastructure, Structured Cabling & Networking Solutions Pune',
-        desc: 'Professional structured cabling, commercial Wi-Fi 6, Next-Gen firewalls, server rooms, CCTV, and reliable IT support services in Pune.'
-      },
-      about: {
-        title: 'About Us | LNK IT Infra - Office IT Infrastructure Setup & Support in Pune',
-        desc: 'Meet LNK IT Infra - newly launched and backed by 5+ years of practical experience in cabling, servers, cyber defense, and office IT setups.'
-      },
-      products: {
-        title: 'Enterprise IT Hardware Products | Sophos, Fortinet, SonicWall & Syntel - LNK IT Infra',
-        desc: 'Supplying, installing, and configuring genuine Sophos, Fortinet, SonicWall, Syntel, Dell, and Cisco hardware with official warranty.'
-      },
-      hardware: {
-        title: 'Enterprise IT Hardware Products | Sophos, Fortinet, SonicWall & Syntel - LNK IT Infra',
-        desc: 'Supplying, installing, and configuring genuine Sophos, Fortinet, SonicWall, Syntel, Dell, and Cisco hardware with official warranty.'
-      },
-      services: {
-        title: 'Office IT Services & AMC | Infrastructure Setup, Audits & Support in Pune - LNK IT Infra',
-        desc: 'Explore our 7 core IT services: Turnkey Infrastructure, Health Checkups & Cable Audits, Software Licensing, Project Management, Laptop Rentals, AMC & Support.'
-      },
-      solutions: {
-        title: '8 Core Enterprise IT Solutions | Server, Security, Cabling & CCTV - LNK IT Infra',
-        desc: '8 turnkey IT solutions: Server & Storage, IT Security, Networking, Structured Cabling, Server & Backup, CCTV, Biometric Attendance & Door Access in Pune.'
-      },
-      'our-clients': {
-        title: 'Our Clients & Recent IT Installations | LNK IT Infra Pune',
-        desc: 'Discover how LNK IT Infra engineers reliable office networks, Wi-Fi setups, and firewall defense for growing businesses.'
-      },
-      'case-studies': {
-        title: 'Our Clients & Recent IT Installations | LNK IT Infra Pune',
-        desc: 'Discover how LNK IT Infra engineers reliable office networks, Wi-Fi setups, and firewall defense for growing businesses.'
-      },
-      amc: {
-        title: 'Annual Maintenance Contracts (IT AMC) | Technical Support & Maintenance in Pune - LNK IT Infra',
-        desc: 'Comprehensive office IT AMC plans with dedicated engineers, prompt on-site dispatch in Pune, preventive maintenance, and standby parts.'
-      },
-      contact: {
-        title: 'Contact LNK IT Infra | Pune Head Office & 24/7 Support Hotline',
-        desc: 'Contact our senior IT engineers in Pune at +91 7796852335 or lnkitinfra@gmail.com for free site surveys, network audits, and quotes.'
-      }
+    const baseRoute = currentRoute.split('?')[0].split('#')[0] || 'home';
+    const fallbackTitle = `${baseRoute.replace('services/', '').replace('-', ' ').toUpperCase()} Solutions & Services | LNK IT Infra Pune`;
+    const seo = ROUTE_SEO[baseRoute] || {
+      title: fallbackTitle,
+      desc: ROUTE_SEO.home.desc,
+      h1: fallbackTitle,
     };
 
-    const baseRoute = currentRoute.split('?')[0].split('#')[0];
-    if (baseRoute.startsWith('services/')) {
-      const sId = baseRoute.replace('services/', '');
-      const formatted = sId.replace('-', ' ').toUpperCase();
-      document.title = `${formatted} Solutions & Services | LNK IT Infra Pune`;
-    } else {
-      const seo = routeSeo[baseRoute] || routeSeo.home;
-      document.title = seo.title;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute('content', seo.desc);
-      }
-    }
+    document.title = seo.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', seo.desc);
+
+    const canonicalHref =
+      baseRoute === 'home' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${routeToUrl(baseRoute)}`;
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalHref);
+
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl) ogUrlEl.setAttribute('content', canonicalHref);
   }, [currentRoute]);
 
   const navigate = (route: string) => {
-    const clean = route.replace(/^#\/?/, '');
-    window.location.hash = `#/${clean === 'home' ? '' : clean}`;
+    const clean = route.replace(/^#\/?/, '').replace(/^\/+/, '');
+    const targetUrl = routeToUrl(clean);
+    if (window.location.pathname + window.location.search + window.location.hash !== targetUrl) {
+      window.history.pushState({}, '', targetUrl);
+    }
     setCurrentRoute(clean || 'home');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.dispatchEvent(new Event('lnkit-navigate'));
+    if (!clean.includes('#')) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const openQuoteModal = (requirement?: string) => {

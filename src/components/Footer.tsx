@@ -22,7 +22,7 @@ export function Footer({ navigate }: FooterProps) {
         {/* Col 1: Brand & Contacts */}
         <div className="footer-col brand-col">
           <a
-            href="#/"
+            href="/"
             className="footer-logo-link"
             onClick={(e) => {
               e.preventDefault();
@@ -98,14 +98,14 @@ export function Footer({ navigate }: FooterProps) {
         <div className="footer-col">
           <h4 className="footer-heading">Solutions Suite (8)</h4>
           <ul className="footer-links">
-            <li><a href="#/solutions#server-storage" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#server-storage'); }}>1. Server & Storage Solutions</a></li>
-            <li><a href="#/solutions#it-security" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#it-security'); }}>2. IT Security Solutions</a></li>
-            <li><a href="#/solutions#networking" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#networking'); }}>3. Networking Solutions</a></li>
-            <li><a href="#/solutions#structured-cabling" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#structured-cabling'); }}>4. Structured Cabling</a></li>
-            <li><a href="#/solutions#server-backup" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#server-backup'); }}>5. Server & Backup Solutions</a></li>
-            <li><a href="#/solutions#cctv-solutions" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#cctv-solutions'); }}>6. CCTV Solutions</a></li>
-            <li><a href="#/solutions#biometric-attendance" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#biometric-attendance'); }}>7. Biometric Attendance Solutions</a></li>
-            <li><a href="#/solutions#door-access" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#door-access'); }}>8. Door Access Solutions</a></li>
+            <li><a href="/solutions/#server-storage" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#server-storage'); }}>1. Server & Storage Solutions</a></li>
+            <li><a href="/solutions/#it-security" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#it-security'); }}>2. IT Security Solutions</a></li>
+            <li><a href="/solutions/#networking" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#networking'); }}>3. Networking Solutions</a></li>
+            <li><a href="/solutions/#structured-cabling" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#structured-cabling'); }}>4. Structured Cabling</a></li>
+            <li><a href="/solutions/#server-backup" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#server-backup'); }}>5. Server & Backup Solutions</a></li>
+            <li><a href="/solutions/#cctv-solutions" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#cctv-solutions'); }}>6. CCTV Solutions</a></li>
+            <li><a href="/solutions/#biometric-attendance" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#biometric-attendance'); }}>7. Biometric Attendance Solutions</a></li>
+            <li><a href="/solutions/#door-access" onClick={(e) => { e.preventDefault(); handleNavClick('solutions#door-access'); }}>8. Door Access Solutions</a></li>
           </ul>
         </div>
 
@@ -114,18 +114,18 @@ export function Footer({ navigate }: FooterProps) {
           <h4 className="footer-heading">Products & Services</h4>
           <div className="footer-sub-heading">Authorized Products</div>
           <ul className="footer-links mb-3">
-            <li><a href="#/products?brand=sophos" onClick={(e) => { e.preventDefault(); handleNavClick('products?brand=sophos'); }}>SOPHOS (Firewalls & AP6)</a></li>
-            <li><a href="#/products?brand=fortinet" onClick={(e) => { e.preventDefault(); handleNavClick('products?brand=fortinet'); }}>FORTINET (FortiGate & SD-WAN)</a></li>
-            <li><a href="#/products?brand=sonicwall" onClick={(e) => { e.preventDefault(); handleNavClick('products?brand=sonicwall'); }}>SONICWALL (Multi-Gig Firewalls)</a></li>
-            <li><a href="#/products?brand=syntel" onClick={(e) => { e.preventDefault(); handleNavClick('products?brand=syntel'); }}>SYNTEL (EPABX & Intercom)</a></li>
+            <li><a href="/products/?brand=sophos" onClick={(e) => { e.preventDefault(); handleNavClick('products?brand=sophos'); }}>SOPHOS (Firewalls & AP6)</a></li>
+            <li><a href="/products/?brand=fortinet" onClick={(e) => { e.preventDefault(); handleNavClick('products?brand=fortinet'); }}>FORTINET (FortiGate & SD-WAN)</a></li>
+            <li><a href="/products/?brand=sonicwall" onClick={(e) => { e.preventDefault(); handleNavClick('products?brand=sonicwall'); }}>SONICWALL (Multi-Gig Firewalls)</a></li>
+            <li><a href="/products/?brand=syntel" onClick={(e) => { e.preventDefault(); handleNavClick('products?brand=syntel'); }}>SYNTEL (EPABX & Intercom)</a></li>
           </ul>
 
           <div className="footer-sub-heading">Core IT Services</div>
           <ul className="footer-links">
-            <li><a href="#/amc" onClick={(e) => { e.preventDefault(); handleNavClick('amc'); }}>Annual Maintenance Contract (AMC)</a></li>
-            <li><a href="#/services#it-audit" onClick={(e) => { e.preventDefault(); handleNavClick('services#it-audit'); }}>IT Health Checkup & Auditing</a></li>
-            <li><a href="#/services#software-licensing" onClick={(e) => { e.preventDefault(); handleNavClick('services#software-licensing'); }}>Software Licensing (M365 & Tally)</a></li>
-            <li><a href="#/services#remote-onsite-support" onClick={(e) => { e.preventDefault(); handleNavClick('services#remote-onsite-support'); }}>Remote & Onsite Desktop Support</a></li>
+            <li><a href="/amc/" onClick={(e) => { e.preventDefault(); handleNavClick('amc'); }}>Annual Maintenance Contract (AMC)</a></li>
+            <li><a href="/services/#it-audit" onClick={(e) => { e.preventDefault(); handleNavClick('services#it-audit'); }}>IT Health Checkup & Auditing</a></li>
+            <li><a href="/services/#software-licensing" onClick={(e) => { e.preventDefault(); handleNavClick('services#software-licensing'); }}>Software Licensing (M365 & Tally)</a></li>
+            <li><a href="/services/#remote-onsite-support" onClick={(e) => { e.preventDefault(); handleNavClick('services#remote-onsite-support'); }}>Remote & Onsite Desktop Support</a></li>
           </ul>
         </div>
 
@@ -133,11 +133,11 @@ export function Footer({ navigate }: FooterProps) {
         <div className="footer-col">
           <h4 className="footer-heading">Company & Helpdesk</h4>
           <ul className="footer-links">
-            <li><a href="#/about" onClick={(e) => { e.preventDefault(); handleNavClick('about'); }}>About LNK IT Infra</a></li>
-            <li><a href="#/our-clients" onClick={(e) => { e.preventDefault(); handleNavClick('our-clients'); }}>Our Clients & Case Studies</a></li>
-            <li><a href="#/contact" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>Pune Corporate Office</a></li>
-            <li><a href="#/contact" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>Request BoQ / Site Audit</a></li>
-            <li><a href="#/contact" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>Book Free On-Site Inspection</a></li>
+            <li><a href="/about/" onClick={(e) => { e.preventDefault(); handleNavClick('about'); }}>About LNK IT Infra</a></li>
+            <li><a href="/our-clients/" onClick={(e) => { e.preventDefault(); handleNavClick('our-clients'); }}>Our Clients & Case Studies</a></li>
+            <li><a href="/contact/" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>Pune Corporate Office</a></li>
+            <li><a href="/contact/" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>Request BoQ / Site Audit</a></li>
+            <li><a href="/contact/" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>Book Free On-Site Inspection</a></li>
           </ul>
         </div>
       </div>

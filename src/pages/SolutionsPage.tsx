@@ -33,17 +33,26 @@ export function SolutionsPage({ navigate, openQuoteModal }: SolutionsPageProps) 
   };
 
   useEffect(() => {
-    const hash = window.location.hash;
-    const match = hash.match(/#([a-zA-Z0-9_-]+)/g);
-    if (match && match.length > 0) {
-      const targetId = match[match.length - 1].replace('#', '');
-      const el = document.getElementById(targetId);
-      if (el) {
-        setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 100);
+    const scrollToHash = () => {
+      const hash = window.location.hash;
+      const match = hash.match(/#([a-zA-Z0-9_-]+)/g);
+      if (match && match.length > 0) {
+        const targetId = match[match.length - 1].replace('#', '');
+        const el = document.getElementById(targetId);
+        if (el) {
+          setTimeout(() => {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
+        }
       }
-    }
+    };
+    scrollToHash();
+    window.addEventListener('hashchange', scrollToHash);
+    window.addEventListener('lnkit-navigate', scrollToHash);
+    return () => {
+      window.removeEventListener('hashchange', scrollToHash);
+      window.removeEventListener('lnkit-navigate', scrollToHash);
+    };
   }, []);
 
     // Exact 8 Solutions requested by user

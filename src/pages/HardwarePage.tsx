@@ -18,8 +18,8 @@ interface HardwarePageProps {
 
 export function HardwarePage({ openQuoteModal }: HardwarePageProps) {
   const getBrandFromUrl = () => {
-    const hash = window.location.hash;
-    const match = hash.match(/brand=([a-zA-Z0-9_-]+)/);
+    const combined = `${window.location.search}${window.location.hash}`;
+    const match = combined.match(/brand=([a-zA-Z0-9_-]+)/);
     return match ? match[1].toLowerCase() : 'all';
   };
 
@@ -28,13 +28,18 @@ export function HardwarePage({ openQuoteModal }: HardwarePageProps) {
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   useEffect(() => {
-    const handleHash = () => {
-      const brand = getBrandFromUrl();
-      setActiveBrand(brand);
+    const handleSync = () => {
+      setActiveBrand(getBrandFromUrl());
     };
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
+    handleSync();
+    window.addEventListener('popstate', handleSync);
+    window.addEventListener('hashchange', handleSync);
+    window.addEventListener('lnkit-navigate', handleSync);
+    return () => {
+      window.removeEventListener('popstate', handleSync);
+      window.removeEventListener('hashchange', handleSync);
+      window.removeEventListener('lnkit-navigate', handleSync);
+    };
   }, []);
 
   const officialBrands = [

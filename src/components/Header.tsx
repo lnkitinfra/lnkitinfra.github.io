@@ -24,6 +24,8 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from './SocialIcons';
 
+import { routeToUrl } from '../seo/routes';
+
 interface HeaderProps {
   currentRoute: string;
   navigate: (route: string) => void;
@@ -288,7 +290,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
       <header className="main-header">
         <div className="container header-container">
           <a
-            href="#/"
+            href="/"
             className="company-logo-slot"
             onClick={(e) => {
               e.preventDefault();
@@ -307,7 +309,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
           <nav className="desktop-nav" aria-label="Main Navigation">
             {/* Home */}
             <a
-              href="#/"
+              href="/"
               className={isLinkActive('home') ? 'active' : ''}
               onClick={(e) => {
                 e.preventDefault();
@@ -319,7 +321,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
 
             {/* About Us */}
             <a
-              href="#/about"
+              href="/about/"
               className={isLinkActive('about') ? 'active' : ''}
               onClick={(e) => {
                 e.preventDefault();
@@ -336,7 +338,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
               onMouseLeave={handleMouseLeave}
             >
               <a
-                href="#/products"
+                href="/products/"
                 className={`nav-dropdown-trigger ${isLinkActive('products') ? 'active' : ''}`}
                 onClick={(e) => {
                   e.preventDefault();
@@ -357,7 +359,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                     {productDropdownItems.map((p) => (
                       <a
                         key={p.id}
-                        href={`#/${p.route}`}
+                        href={routeToUrl(p.route)}
                         className="dropdown-item product-dm-item"
                         onClick={(e) => {
                           e.preventDefault();
@@ -374,7 +376,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                     ))}
                   </div>
                   <a
-                    href="#/products"
+                    href="/products/"
                     className="dropdown-footer-link"
                     onClick={(e) => {
                       e.preventDefault();
@@ -394,7 +396,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
               onMouseLeave={handleMouseLeave}
             >
               <a
-                href="#/solutions"
+                href="/solutions/"
                 className={`nav-dropdown-trigger ${isLinkActive('solutions') ? 'active' : ''}`}
                 onClick={(e) => {
                   e.preventDefault();
@@ -416,7 +418,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                     return (
                       <a
                         key={sol.id}
-                        href={`#/${sol.route}`}
+                        href={routeToUrl(sol.route)}
                         className="dropdown-item mega-item"
                         onClick={(e) => {
                           e.preventDefault();
@@ -434,7 +436,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                     );
                   })}
                   <a
-                    href="#/solutions"
+                    href="/solutions/"
                     className="dropdown-footer-link full-span"
                     onClick={(e) => {
                       e.preventDefault();
@@ -454,7 +456,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
               onMouseLeave={handleMouseLeave}
             >
               <a
-                href="#/services"
+                href="/services/"
                 className={`nav-dropdown-trigger ${isLinkActive('services') ? 'active' : ''}`}
                 onClick={(e) => {
                   e.preventDefault();
@@ -476,7 +478,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                     return (
                       <a
                         key={srv.id}
-                        href={`#/${srv.route}`}
+                        href={routeToUrl(srv.route)}
                         className="dropdown-item mega-item"
                         onClick={(e) => {
                           e.preventDefault();
@@ -494,7 +496,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                     );
                   })}
                   <a
-                    href="#/services"
+                    href="/services/"
                     className="dropdown-footer-link full-span"
                     onClick={(e) => {
                       e.preventDefault();
@@ -509,7 +511,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
 
             {/* Our Clients */}
             <a
-              href="#/our-clients"
+              href="/our-clients/"
               className={isLinkActive('our-clients') ? 'active' : ''}
               onClick={(e) => {
                 e.preventDefault();
@@ -521,7 +523,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
 
             {/* Contact Us */}
             <a
-              href="#/contact"
+              href="/contact/"
               className={isLinkActive('contact') ? 'active' : ''}
               onClick={(e) => {
                 e.preventDefault();
@@ -555,7 +557,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
         {mobileMenuOpen && (
           <div className="mobile-dropdown-menu">
             <a
-              href="#/"
+              href="/"
               className={isLinkActive('home') ? 'active' : ''}
               onClick={(e) => {
                 e.preventDefault();
@@ -566,7 +568,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
             </a>
 
             <a
-              href="#/about"
+              href="/about/"
               className={isLinkActive('about') ? 'active' : ''}
               onClick={(e) => {
                 e.preventDefault();
@@ -600,7 +602,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                   {productDropdownItems.map((p) => (
                     <a
                       key={p.id}
-                      href={`#/${p.route}`}
+                      href={routeToUrl(p.route)}
                       className="mobile-sublink"
                       onClick={(e) => {
                         e.preventDefault();
@@ -611,7 +613,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                     </a>
                   ))}
                   <a
-                    href="#/products"
+                    href="/products/"
                     className="mobile-sublink view-all"
                     onClick={(e) => {
                       e.preventDefault();
@@ -648,7 +650,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                   {solutionDropdownItems.map((sol) => (
                     <a
                       key={sol.id}
-                      href={`#/${sol.route}`}
+                      href={routeToUrl(sol.route)}
                       className="mobile-sublink"
                       onClick={(e) => {
                         e.preventDefault();
@@ -659,7 +661,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                     </a>
                   ))}
                   <a
-                    href="#/solutions"
+                    href="/solutions/"
                     className="mobile-sublink view-all"
                     onClick={(e) => {
                       e.preventDefault();
@@ -696,7 +698,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                   {serviceDropdownItems.map((srv) => (
                     <a
                       key={srv.id}
-                      href={`#/${srv.route}`}
+                      href={routeToUrl(srv.route)}
                       className="mobile-sublink"
                       onClick={(e) => {
                         e.preventDefault();
@@ -707,7 +709,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
                     </a>
                   ))}
                   <a
-                    href="#/services"
+                    href="/services/"
                     className="mobile-sublink view-all"
                     onClick={(e) => {
                       e.preventDefault();
@@ -721,7 +723,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
             </div>
 
             <a
-              href="#/our-clients"
+              href="/our-clients/"
               className={isLinkActive('our-clients') ? 'active' : ''}
               onClick={(e) => {
                 e.preventDefault();
@@ -732,7 +734,7 @@ export function Header({ currentRoute, navigate, openQuoteModal }: HeaderProps) 
             </a>
 
             <a
-              href="#/contact"
+              href="/contact/"
               className={isLinkActive('contact') ? 'active' : ''}
               onClick={(e) => {
                 e.preventDefault();

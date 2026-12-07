@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lnkitinfra.github.io/sitemap.xml
+Sitemap: https://www.lnkitinfra.in/sitemap-index.xml

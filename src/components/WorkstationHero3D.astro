@@ -1,0 +1,80 @@
+---
+import { buildWhatsAppUrl } from '../data/site';
+---
+
+<section class="relative overflow-hidden border-b border-gray-200 bg-gradient-to-b from-surface/70 to-white">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-10 lg:px-8">
+    <!-- Left Editorial Copy (Actual HTML for SEO & Immediate LCP) -->
+    <div class="lg:col-span-6">
+      <div class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-electric">
+        Website Development &amp; IT Solutions • Pune
+      </div>
+
+      <h1 class="mt-5 font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-navy sm:text-5xl">
+        Websites That Build Trust. Technology That Drives Growth.
+      </h1>
+
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
+        We help businesses establish a powerful digital presence through professional website design, development and reliable IT solutions.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a
+          href="/website-development/"
+          class="inline-flex items-center gap-2 rounded-lg bg-electric px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+        >
+          Explore Our Services
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-6 py-3.5 text-sm font-semibold text-navy transition hover:border-navy hover:bg-gray-50"
+        >
+          Discuss Your Project
+        </a>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-gray-200 pt-6 text-sm text-gray-600">
+        <span class="font-medium text-navy">Static HTML &amp; Search-Ready Architecture</span>
+        <span aria-hidden="true" class="text-gray-300">•</span>
+        <a
+          href={buildWhatsAppUrl('Hello LNK IT INFRA, I would like to discuss website development for my business.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-wa="hero"
+          class="font-semibold text-electric hover:underline"
+        >
+          WhatsApp Direct Enquiry
+        </a>
+      </div>
+    </div>
+
+    <!-- Right 3D Laptop Workstation Showcase -->
+    <div class="lg:col-span-6">
+      <div class="relative mx-auto h-[320px] w-full max-w-[600px] sm:h-[400px] lg:h-[430px]">
+        <div
+          id="heroWorkstation3D"
+          class="h-full w-full"
+          role="img"
+          aria-label="Interactive 3D laptop workstation displaying a custom B2B website developed by LNK IT INFRA"
+        ></div>
+      </div>
+      <p class="mt-2 text-center text-xs text-gray-500">
+        Interactive 3D Workstation Preview — Move pointer to inspect angle
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initWorkstationHero3D } from '../scripts/hero3d';
+
+  const container = document.getElementById('heroWorkstation3D');
+  if (container) {
+    const cleanup = initWorkstationHero3D(container);
+    window.addEventListener('pagehide', cleanup, { once: true });
+  }
+</script>

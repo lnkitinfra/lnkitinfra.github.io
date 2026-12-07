@@ -1,0 +1,75 @@
+---
+import BaseHead, { type Props as HeadProps } from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+export interface Props extends HeadProps {}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead {...props} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-navy">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-electric focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <Header />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const blocks = Array.from(document.querySelectorAll('.reveal-block'));
+
+      if (!reducedMotion && blocks.length > 0) {
+        gsap.registerPlugin(ScrollTrigger);
+        blocks.forEach((block) => {
+          const rect = block.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) return;
+
+          ScrollTrigger.create({
+            trigger: block,
+            start: 'top 92%',
+            once: true,
+            onEnter: () => {
+              gsap.fromTo(
+                block,
+                { opacity: 0, y: 14 },
+                { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', clearProps: 'opacity,transform' }
+              );
+            },
+          });
+        });
+      }
+
+      // Track WhatsApp CTA clicks cleanly when GA4 is configured
+      document.addEventListener('click', (e) => {
+        const target = (e.target as HTMLElement | null)?.closest('a[data-track-wa]');
+        if (!target) return;
+        const gtagFn = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+        if (typeof gtagFn === 'function') {
+          gtagFn('event', 'whatsapp_click', {
+            event_category: 'engagement',
+            event_label: target.getAttribute('data-track-wa') || 'whatsapp',
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

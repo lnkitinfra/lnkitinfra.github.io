@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_INFO, buildWhatsAppUrl } from '../data/site';
+import { PORTFOLIO_PROJECTS } from '../data/portfolio';
+import type { ServicePageData } from '../data/services';
+
+interface Props {
+  service: ServicePageData;
+}
+
+const { service } = Astro.props;
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.navTitle,
+  description: service.seoDescription,
+  serviceType: 'Website Development',
+  areaServed: {
+    '@type': 'City',
+    name: 'Pune',
+  },
+  provider: {
+    '@type': 'Organization',
+    name: SITE_INFO.brandName,
+    url: SITE_INFO.domain,
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_INFO.domain}/` },
+    { '@type': 'ListItem', position: 2, name: 'Website Development', item: `${SITE_INFO.domain}/website-development/` },
+    { '@type': 'ListItem', position: 3, name: service.navTitle, item: `${SITE_INFO.domain}${service.slug}` },
+  ],
+};
+---
+
+<BaseLayout
+  title={service.seoTitle}
+  description={service.seoDescription}
+  canonicalPath={service.slug}
+  schemas={[serviceSchema, breadcrumbSchema]}
+>
+  <section class="border-b border-gray-200 bg-surface/60 py-14 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs font-medium text-gray-500">
+        <a href="/" class="hover:text-navy">Home</a> /{' '}
+        <a href="/website-development/" class="hover:text-navy">Website Development</a> /{' '}
+        <span class="text-navy">{service.navTitle}</span>
+      </nav>
+
+      <h1 class="font-display text-3xl font-extrabold tracking-tight text-navy sm:text-5xl">
+        {service.h1}
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-gray-600 sm:text-lg">
+        {service.summary}
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href="/contact/"
+          class="rounded-lg bg-electric px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+        >
+          Discuss This Service
+        </a>
+        <a
+          href={buildWhatsAppUrl(`Hello LNK IT INFRA, I want to discuss ${service.navTitle} for my business in Pune.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-wa={`service-${service.navTitle}`}
+          class="rounded-lg border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-navy transition hover:border-navy"
+        >
+          WhatsApp Enquiry
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto grid max-w-5xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <div class="reveal-block">
+        <h2 class="text-xl font-bold text-navy">Who Needs {service.navTitle}</h2>
+        <ul class="mt-4 space-y-3 text-sm leading-relaxed text-gray-700">
+          {
+            service.whoNeedsIt.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accentOrange" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="reveal-block">
+        <h2 class="text-xl font-bold text-navy">What Is Included</h2>
+        <ul class="mt-4 space-y-3 text-sm leading-relaxed text-gray-700">
+          {
+            service.includes.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-electric" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-14 max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="reveal-block rounded-xl border border-gray-200 bg-surface/60 p-8">
+        <h2 class="text-xl font-bold text-navy">Business Outcomes &amp; Advantages</h2>
+        <ul class="mt-4 grid gap-4 sm:grid-cols-3">
+          {
+            service.benefits.map((b) => (
+              <li class="rounded-lg border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700">
+                {b}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-14 max-w-5xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-navy">Development Process</h2>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          service.process.map((p) => (
+            <div class="reveal-block border-t-2 border-electric pt-4">
+              <div class="text-sm font-bold text-navy">{p.step}</div>
+              <p class="mt-2 text-sm leading-relaxed text-gray-600">{p.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mx-auto mt-14 max-w-5xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-navy">Related Client Work</h2>
+      <div class="mt-6 grid gap-6 md:grid-cols-3">
+        {
+          PORTFOLIO_PROJECTS.map((proj) => (
+            <a
+              href={`/portfolio/${proj.slug}/`}
+              class="group block rounded-lg border border-gray-200 bg-white p-5 transition hover:border-electric"
+            >
+              <div class="text-xs font-semibold uppercase tracking-wider text-electric">{proj.industry}</div>
+              <div class="mt-1.5 font-display text-lg font-bold text-navy group-hover:text-electric">
+                {proj.clientName}
+              </div>
+              <p class="mt-2 text-sm text-gray-600">{proj.shortDesc}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mx-auto mt-14 max-w-5xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-navy">Frequently Asked Questions</h2>
+      <div class="mt-5 divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white">
+        {
+          service.faqs.map((faq) => (
+            <div class="p-6">
+              <h3 class="text-base font-bold text-navy">{faq.q}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-600">{faq.a}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

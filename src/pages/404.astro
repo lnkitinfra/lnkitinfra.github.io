@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | LNK IT INFRA"
+  description="The requested page could not be found on LNK IT INFRA."
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="py-24">
+    <div class="mx-auto max-w-xl px-4 text-center">
+      <div class="text-xs font-bold uppercase tracking-widest text-accentOrange">Error 404</div>
+      <h1 class="mt-3 font-display text-4xl font-extrabold text-navy">Page Not Found</h1>
+      <p class="mt-4 text-base text-gray-600">
+        The link you opened does not exist or may have moved. Explore our core services or portfolio below.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="/" class="rounded-lg bg-electric px-5 py-3 text-sm font-semibold text-white">
+          Return Home
+        </a>
+        <a href="/website-development/" class="rounded-lg border border-gray-300 px-5 py-3 text-sm font-semibold text-navy">
+          Website Services
+        </a>
+        <a href="/contact/" class="rounded-lg border border-gray-300 px-5 py-3 text-sm font-semibold text-navy">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

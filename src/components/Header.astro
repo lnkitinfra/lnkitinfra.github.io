@@ -1,0 +1,109 @@
+---
+import { SITE_INFO } from '../data/site';
+
+const pathname = Astro.url.pathname;
+const navItems = [
+  { href: '/website-development/', label: 'Services' },
+  { href: '/portfolio/', label: 'Portfolio' },
+  { href: '/about/', label: 'About' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<header class="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-md">
+  <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-3 focus:outline-none" aria-label="LNK IT INFRA Home">
+      <img
+        src="/images/logo.png"
+        alt="LNK IT INFRA"
+        width="148"
+        height="36"
+        class="h-8 w-auto object-contain sm:h-9"
+        decoding="async"
+      />
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class={`text-sm font-medium transition-colors ${
+              isActive(item.href)
+                ? 'text-electric font-semibold'
+                : 'text-gray-700 hover:text-navy'
+            }`}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="/contact/"
+        class="hidden rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-electric sm:inline-flex"
+      >
+        Discuss Your Project
+      </a>
+
+      <button
+        id="mobileMenuToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobileMenuPanel"
+        aria-label="Toggle navigation menu"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-navy md:hidden"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileMenuPanel" class="hidden border-t border-gray-200 bg-white px-4 py-4 md:hidden">
+    <nav class="flex flex-col gap-2" aria-label="Mobile Navigation">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class={`rounded-md px-3 py-2 text-sm font-medium ${
+              isActive(item.href) ? 'bg-blue-50 text-electric font-semibold' : 'text-gray-800'
+            }`}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="/contact/"
+        class="mt-2 rounded-lg bg-electric px-4 py-2.5 text-center text-sm font-semibold text-white"
+      >
+        Discuss Your Project
+      </a>
+      <a href={SITE_INFO.phoneHref} class="pt-1 text-center text-xs font-medium text-gray-500">
+        {SITE_INFO.phoneDisplay}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobileMenuToggle');
+  const panel = document.getElementById('mobileMenuPanel');
+  if (btn && panel) {
+    btn.addEventListener('click', () => {
+      const open = !panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', open);
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  }
+</script>

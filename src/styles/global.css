@@ -22,6 +22,68 @@
   opacity: 1;
 }
 
+/* Soft, clean editorial hero backdrop */
+.hero-clean-wash {
+  background:
+    radial-gradient(circle at 82% 28%, rgba(37, 99, 235, 0.1) 0%, transparent 48%),
+    radial-gradient(circle at 14% 78%, rgba(249, 115, 22, 0.07) 0%, transparent 45%),
+    linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+}
+
+/* Subtle slow ambient float for layered navigation / mobile preview frames */
+@keyframes gentleDrift {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes bgMarqueePan {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-gentle-drift {
+  animation: gentleDrift 6.5s ease-in-out infinite;
+}
+
+.animate-bg-pan {
+  display: flex;
+  width: max-content;
+  animation: bgMarqueePan 46s linear infinite;
+}
+
+/* Clean pill CTA button with brand electric-to-indigo gradient */
+.btn-brand-pill {
+  background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+  box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.45);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.btn-brand-pill:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.52);
+}
+
+/* Subtle responsive card depth hover */
+.card-clean-lift {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease;
+}
+
+.card-clean-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -14px rgba(16, 24, 40, 0.14);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -30,5 +92,13 @@
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+  .animate-gentle-drift,
+  .animate-bg-pan {
+    animation: none;
+  }
+  .card-clean-lift:hover,
+  .btn-brand-pill:hover {
+    transform: none;
   }
 }

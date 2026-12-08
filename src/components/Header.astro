@@ -2,8 +2,15 @@
 import { SITE_INFO } from '../data/site';
 
 const pathname = Astro.url.pathname;
+const serviceLinks = [
+  { href: '/website-development/', label: 'Website Development' },
+  { href: '/business-website-design/', label: 'Business Website Design' },
+  { href: '/custom-website-development/', label: 'Custom Web Development' },
+  { href: '/website-redesign/', label: 'Website Redesign' },
+  { href: '/landing-page-development/', label: 'Landing Page Development' },
+];
+
 const navItems = [
-  { href: '/website-development/', label: 'Services' },
   { href: '/portfolio/', label: 'Portfolio' },
   { href: '/about/', label: 'About' },
   { href: '/blog/', label: 'Blog' },
@@ -12,30 +19,64 @@ const navItems = [
 
 const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href);
+
+const isServicesActive = serviceLinks.some((s) => pathname.startsWith(s.href));
 ---
 
-<header class="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-md">
-  <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+<header class="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
     <a href="/" class="flex items-center gap-3 focus:outline-none" aria-label="LNK IT INFRA Home">
       <img
         src="/images/logo.png"
         alt="LNK IT INFRA"
         width="148"
         height="36"
-        class="h-8 w-auto object-contain sm:h-9"
+        class="h-8 w-auto object-contain"
         decoding="async"
       />
     </a>
 
     <nav class="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+      <div class="group relative">
+        <button
+          type="button"
+          class={`inline-flex items-center gap-1 py-2 text-sm font-semibold transition-colors ${
+            isServicesActive ? 'text-electric' : 'text-navy hover:text-electric'
+          }`}
+          aria-haspopup="true"
+        >
+          Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+
+        <div
+          class="invisible absolute left-0 top-full z-[70] w-64 translate-y-1 rounded-xl border border-gray-100 bg-white p-2 opacity-0 shadow-xl transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
+        >
+          {
+            serviceLinks.map((s) => (
+              <a
+                href={s.href}
+                class={`block rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  pathname.startsWith(s.href)
+                    ? 'bg-blue-50 font-semibold text-electric'
+                    : 'text-navy hover:bg-slate-50 hover:text-electric'
+                }`}
+              >
+                {s.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
       {
         navItems.map((item) => (
           <a
             href={item.href}
-            class={`text-sm font-medium transition-colors ${
-              isActive(item.href)
-                ? 'text-electric font-semibold'
-                : 'text-gray-700 hover:text-navy'
+            class={`text-sm font-semibold transition-colors ${
+              isActive(item.href) ? 'text-electric' : 'text-navy hover:text-electric'
             }`}
           >
             {item.label}
@@ -47,9 +88,9 @@ const isActive = (href: string) =>
     <div class="flex items-center gap-3">
       <a
         href="/contact/"
-        class="hidden rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-electric sm:inline-flex"
+        class="btn-brand-pill hidden items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold text-white sm:inline-flex"
       >
-        Discuss Your Project
+        Discuss Project
       </a>
 
       <button
@@ -69,14 +110,28 @@ const isActive = (href: string) =>
     </div>
   </div>
 
-  <div id="mobileMenuPanel" class="hidden border-t border-gray-200 bg-white px-4 py-4 md:hidden">
-    <nav class="flex flex-col gap-2" aria-label="Mobile Navigation">
+  <div id="mobileMenuPanel" class="hidden border-t border-gray-100 bg-white px-4 py-4 md:hidden">
+    <nav class="flex flex-col gap-1" aria-label="Mobile Navigation">
+      <p class="px-3 pt-1 text-[11px] font-bold uppercase tracking-wider text-gray-400">Services</p>
+      {
+        serviceLinks.map((s) => (
+          <a
+            href={s.href}
+            class={`rounded-lg px-3 py-2 text-sm font-medium ${
+              pathname.startsWith(s.href) ? 'bg-blue-50 font-semibold text-electric' : 'text-gray-700'
+            }`}
+          >
+            {s.label}
+          </a>
+        ))
+      }
+      <div class="my-1 border-t border-gray-100"></div>
       {
         navItems.map((item) => (
           <a
             href={item.href}
-            class={`rounded-md px-3 py-2 text-sm font-medium ${
-              isActive(item.href) ? 'bg-blue-50 text-electric font-semibold' : 'text-gray-800'
+            class={`rounded-lg px-3 py-2 text-sm font-semibold ${
+              isActive(item.href) ? 'bg-blue-50 text-electric' : 'text-navy'
             }`}
           >
             {item.label}
@@ -85,11 +140,11 @@ const isActive = (href: string) =>
       }
       <a
         href="/contact/"
-        class="mt-2 rounded-lg bg-electric px-4 py-2.5 text-center text-sm font-semibold text-white"
+        class="btn-brand-pill mt-3 rounded-full px-4 py-2.5 text-center text-sm font-semibold text-white"
       >
-        Discuss Your Project
+        Discuss Project
       </a>
-      <a href={SITE_INFO.phoneHref} class="pt-1 text-center text-xs font-medium text-gray-500">
+      <a href={SITE_INFO.phoneHref} class="pt-2 text-center text-xs font-medium text-gray-500">
         {SITE_INFO.phoneDisplay}
       </a>
     </nav>
@@ -99,11 +154,9 @@ const isActive = (href: string) =>
 <script>
   const btn = document.getElementById('mobileMenuToggle');
   const panel = document.getElementById('mobileMenuPanel');
-  if (btn && panel) {
-    btn.addEventListener('click', () => {
-      const open = !panel.classList.contains('hidden');
-      panel.classList.toggle('hidden', open);
-      btn.setAttribute('aria-expanded', String(!open));
-    });
-  }
+  btn?.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    panel?.classList.toggle('hidden');
+  });
 </script>

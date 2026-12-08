@@ -20,47 +20,15 @@ export interface PortfolioProject {
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    slug: 'shinde-groups',
-    code: 'PROJECT 01',
-    clientName: 'Shinde Groups',
-    industry: 'Electrical Control Panel Manufacturing & Industrial Automation',
-    location: 'Narhe, Pune, Maharashtra',
-    shortDesc:
-      'A professional corporate and industrial product website showcasing Power Control Center (PCC), MCC, PLC/RIO panels, and Mild Steel & Stainless Steel panel fabrication.',
-    overview:
-      'Shinde Groups (operating from Sai Industrial Estate, Narhe, Pune since 2011 as an ISO-certified manufacturer) supplies Power Control Center (PCC) panels, Motor Control Center (MCC) panels, PLC and RIO panels, starter panels, pneumatic control panels, junction boxes, and industrial wiring harnesses. The website presents industrial product categories, company credentials, careers, and technical enquiry channels clearly.',
-    requirements: [
-      'Showcase PCC, MCC, PLC/RIO, starter, and pneumatic control panel fabrication across MS and SS materials',
-      'Highlight ISO-certified manufacturing experience, engineering capabilities, and factory contact information',
-      'Provide clean navigation across About, Products, Careers, Login portal, and direct Contact Us enquiries',
-    ],
-    objectives: [
-      'Structure electrical and automation product divisions logically for plant engineers and industrial buyers',
-      'Establish clear corporate credibility for Shinde Groups online while keeping client branding independent',
-      'Deliver responsive mobile navigation for procurement teams checking specs on site',
-    ],
-    designApproach:
-      'Balanced clean corporate blues and industrial photography with an accessible top contact bar, carousel product hero, and structured company profile blocks.',
-    developmentApproach:
-      'Built responsive product and corporate templates with clear navigation routes, company email/phone action links, and structured capability sections.',
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Layout System', 'Custom Domain & Hosting'],
-    screenshotNote:
-      'Captured directly from the live production website at shindegroups.com on desktop and mobile.',
-    primaryImage: '/images/portfolio/shinde-groups-desktop.webp',
-    secondaryImage: '/images/portfolio/shinde-groups-mobile.webp',
-    isRealScreenshot: true,
-    liveUrl: 'https://www.shindegroups.com/',
-  },
-  {
     slug: 'sks-engineering-solutions',
-    code: 'PROJECT 02',
+    code: 'PROJECT 01',
     clientName: 'SKS Engineering Solutions',
     industry: 'Industrial Sheet Metal Fabrication and Panel Enclosures',
     location: 'Pune, Maharashtra',
     shortDesc:
       'A digital presence showcasing sheet metal fabrication, customized enclosures, CNC fiber laser profiling, multi-axis hydraulic bending, and engineering capabilities.',
     overview:
-      'SKS Engineering Solutions (A Shinde Groups Enterprise) manufactures customized electrical cabinets, modular floor-standing enclosures, operator console desks, and custom junction boxes engineered to exact CAD specifications in Pune. The website organizes CNC fiber laser profiling, hydraulic bending, PU foam gasketing, and RFQ submission cleanly for industrial OEM buyers.',
+      'SKS Engineering Solutions manufactures customized electrical cabinets, modular floor-standing enclosures, operator console desks, and custom junction boxes engineered to exact CAD specifications in Pune. The website organizes CNC fiber laser profiling, hydraulic bending, PU foam gasketing, and RFQ submission cleanly for industrial OEM buyers.',
     requirements: [
       'Showcase CNC fiber laser profiling, multi-axis hydraulic bending, and IP55/IP65 PU foam gasketing workflows clearly',
       'Present customized enclosure lines (floor-standing cabinets, operator console desks, junction boxes) to industrial buyers',
@@ -85,7 +53,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     slug: 'laptop-fixers',
-    code: 'PROJECT 03',
+    code: 'PROJECT 02',
     clientName: 'Laptop Fixers',
     industry: 'Laptop Repair and IT Services',
     location: 'Bajirao Road, Pune',

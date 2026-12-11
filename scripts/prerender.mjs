@@ -7,9 +7,20 @@ const distDir = path.join(rootDir, 'dist');
 const ssrDir = path.join(rootDir, 'dist-ssr');
 const templatePath = path.join(distDir, 'index.html');
 
+function findSsrEntry(dir) {
+  const direct = path.join(dir, 'entry-server.js');
+  if (fs.existsSync(direct)) return direct;
+  const assetsDir = path.join(dir, 'assets');
+  if (fs.existsSync(assetsDir)) {
+    const match = fs.readdirSync(assetsDir).find((f) => /^entry-server.*\.js$/.test(f));
+    if (match) return path.join(assetsDir, match);
+  }
+  throw new Error(`Could not locate entry-server bundle inside ${dir}`);
+}
+
 async function main() {
   const template = fs.readFileSync(templatePath, 'utf-8');
-  const ssrEntryUrl = pathToFileURL(path.join(ssrDir, 'entry-server.js')).href;
+  const ssrEntryUrl = pathToFileURL(findSsrEntry(ssrDir)).href;
   const { renderRoute, getPrerenderRoutes, getSiteDomain } = await import(ssrEntryUrl);
 
   const routes = getPrerenderRoutes();

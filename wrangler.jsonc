@@ -1,0 +1,11 @@
+{
+  "name": "lnkitinfra-github-io",
+  "compatibility_date": "2026-12-08",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

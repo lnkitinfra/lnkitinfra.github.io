@@ -67,7 +67,7 @@ export function Header() {
       </div>
 
       {/* Main navigation bar */}
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-6 xl:px-8">
         <Link
           to="/"
           className="flex items-center gap-3 shrink-0"
@@ -78,19 +78,19 @@ export function Header() {
             alt="LNK IT INFRA logo"
             width={152}
             height={36}
-            className="h-9 w-auto object-contain"
+            className="h-7 xl:h-9 w-auto object-contain"
           />
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Primary Navigation" className="hidden lg:flex lg:items-center lg:gap-1">
+        <nav aria-label="Primary Navigation" className="hidden lg:flex lg:items-center lg:gap-0.5 xl:gap-1 min-w-0">
           {HEADER_GROUPS.map((group) => {
             const isOpen = openDropdown === group.label;
             const active = isPathActive(group.path);
             return (
               <div
                 key={group.label}
-                className="relative"
+                className="relative shrink-0"
                 onMouseEnter={() => setOpenDropdown(group.label)}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
@@ -99,7 +99,7 @@ export function Header() {
                   aria-expanded={isOpen}
                   aria-haspopup="true"
                   onClick={() => setOpenDropdown(isOpen ? null : group.label)}
-                  className={`inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 xl:px-3 py-2 text-xs xl:text-sm font-medium transition-colors ${
                     active || isOpen
                       ? 'text-primary bg-surface'
                       : 'text-ink hover:text-primary hover:bg-surface/60'
@@ -107,7 +107,7 @@ export function Header() {
                 >
                   <span>{group.label}</span>
                   <ChevronDown
-                    className={`h-4 w-4 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`}
+                    className={`h-3.5 w-3.5 xl:h-4 xl:w-4 shrink-0 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`}
                     aria-hidden="true"
                   />
                 </button>
@@ -167,7 +167,7 @@ export function Header() {
             <Link
               key={link.path}
               to={link.path}
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
+              className={`shrink-0 rounded-md px-2 xl:px-3 py-2 text-xs xl:text-sm font-medium transition-colors whitespace-nowrap ${
                 isPathActive(link.path)
                   ? 'text-primary bg-surface font-semibold'
                   : 'text-ink hover:text-primary hover:bg-surface/60'
@@ -178,10 +178,10 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <Link
             to="/contact-us/"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+            className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-semibold text-white transition-colors hover:bg-blue-700"
           >
             Contact Us
           </Link>

@@ -2,6 +2,9 @@
   "name": "lnkitinfra-website",
   "type": "module",
   "version": "2.0.0",
+  "engines": {
+    "node": ">=20"
+  },
   "description": "LNK IT INFRA — IT Infrastructure, Business Automation, Software Solutions, Website Development & Digital Marketing",
   "scripts": {
     "dev": "vite",

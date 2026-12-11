@@ -2,22 +2,27 @@ export const SITE_INFO = {
   brandName: 'LNK IT INFRA',
   legalName: 'LNK IT INFRA',
   domain: 'https://www.lnkitinfra.in',
-  email: 'lnkitinfra@gmail.com',
+  email: 'enquiry@lnkitinfra.in',
+  emailHref: 'mailto:enquiry@lnkitinfra.in',
   phoneDisplay: '+91 7796852335',
   phoneHref: 'tel:+917796852335',
   whatsappNumber: '917796852335',
-  city: 'Pune',
-  region: 'Maharashtra',
-  country: 'IN',
-  locationLabel: 'Pune, Maharashtra, India',
+  formEndpoint: 'https://formsubmit.co/ajax/enquiry@lnkitinfra.in',
   ogImage: '/images/og-lnkitinfra.png',
+  logoPath: '/images/logo.png',
   social: {
     instagram: 'https://www.instagram.com/lnk_it_infra/',
     youtube: 'https://www.youtube.com/@LNKITInfra',
-    gbpUrl: '', // Add verified Google Business Profile share link once claimed
   },
-};
+} as const;
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildCanonicalUrl(path: string): string {
+  if (path === '/') return `${SITE_INFO.domain}/`;
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  const withTrailing = clean.endsWith('/') ? clean : `${clean}/`;
+  return `${SITE_INFO.domain}${withTrailing}`;
 }

@@ -16,6 +16,7 @@ export const STATIC_PAGES: string[] = [
   '/it-support/',
   ...SUPPORT_SERVICES.map((s) => s.path),
   '/website-development/',
+  '/customers/',
   '/contact-us/',
   '/privacy-policy/',
 ];

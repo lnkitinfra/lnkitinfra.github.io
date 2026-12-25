@@ -13,6 +13,7 @@ import { ITSupportOverviewPage } from '../pages/ITSupport/ITSupportOverviewPage'
 import { ITSupportDetailPage } from '../pages/ITSupport/ITSupportDetailPage';
 import { WebsiteDevelopmentPage } from '../pages/WebsiteDevelopment/WebsiteDevelopmentPage';
 import { ContactPage } from '../pages/Contact/ContactPage';
+import { CustomersPage } from '../pages/Customers/CustomersPage';
 import { PrivacyPolicyPage } from '../pages/Privacy/PrivacyPolicyPage';
 import { NotFoundPage } from '../pages/NotFound/NotFoundPage';
 
@@ -49,6 +50,9 @@ export function AppRoutes() {
 
         <Route path="/website-development" element={<WebsiteDevelopmentPage />} />
         <Route path="/website-development/" element={<WebsiteDevelopmentPage />} />
+
+        <Route path="/customers" element={<CustomersPage />} />
+        <Route path="/customers/" element={<CustomersPage />} />
 
         <Route path="/contact-us" element={<ContactPage />} />
         <Route path="/contact-us/" element={<ContactPage />} />

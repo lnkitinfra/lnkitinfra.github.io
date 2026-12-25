@@ -84,6 +84,7 @@ export const HEADER_GROUPS: NavGroup[] = [
 export const DIRECT_NAV_LINKS: NavItem[] = [
   { label: 'Business Solutions', path: '/business-solutions/' },
   { label: 'Website Development', path: '/website-development/' },
+  { label: 'Customers', path: '/customers/' },
   { label: 'About Us', path: '/about-us/' },
 ];
 
@@ -118,6 +119,7 @@ export const FOOTER_COLUMNS = {
   ],
   company: [
     { label: 'About LNK IT INFRA', path: '/about-us/' },
+    { label: 'Our Customers', path: '/customers/' },
     { label: 'Contact Us', path: '/contact-us/' },
     { label: 'Privacy Policy', path: '/privacy-policy/' },
   ],

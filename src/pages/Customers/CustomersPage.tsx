@@ -49,6 +49,12 @@ const CUSTOMERS: CustomerItem[] = [
     name: 'SKS Engineering Solutions',
     category: 'Engineering & Technical Services',
     icon: Cog,
+    logo: {
+      src: '/images/customers/sks-engineering-solutions.png',
+      alt: 'SKS Engineering Solutions logo',
+      width: 961,
+      height: 692,
+    },
     summary:
       'Partnering on practical IT systems, workflow reliability, and technology support tailored to engineering operations.',
   },

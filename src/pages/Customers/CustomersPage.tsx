@@ -56,6 +56,12 @@ const CUSTOMERS: CustomerItem[] = [
     name: 'Laptop Fixers',
     category: 'Computer & Hardware Repair',
     icon: Laptop,
+    logo: {
+      src: '/images/customers/laptop-fixers.webp',
+      alt: 'Laptop Fixers logo',
+      width: 160,
+      height: 139,
+    },
     summary:
       'Collaborating across hardware support, digital visibility, and streamlined customer enquiry workflows.',
   },

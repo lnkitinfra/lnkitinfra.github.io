@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Cog,
   Laptop,
+  LucideIcon,
   Wrench,
   Zap,
 } from 'lucide-react';
@@ -17,11 +18,30 @@ const breadcrumbs = [
   { name: 'Customers', path: '/customers/' },
 ];
 
-const CUSTOMERS = [
+interface CustomerItem {
+  name: string;
+  category: string;
+  icon: LucideIcon;
+  summary: string;
+  logo?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+}
+
+const CUSTOMERS: CustomerItem[] = [
   {
     name: 'Shinde Electricals',
     category: 'Electrical & Industrial Services',
     icon: Zap,
+    logo: {
+      src: '/images/customers/shinde-electricals.png',
+      alt: 'Shinde Electricals logo',
+      width: 800,
+      height: 263,
+    },
     summary:
       'Supported with dependable business technology, structured digital presence, and ongoing operational IT assistance.',
   },
@@ -121,10 +141,22 @@ export function CustomersPage() {
                 className="flex flex-col justify-between rounded-lg border border-slate-200 bg-surface p-6 transition-colors hover:border-primary/40"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-primary">
-                      <customer.icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    {customer.logo ? (
+                      <div className="inline-flex h-14 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-1.5">
+                        <img
+                          src={customer.logo.src}
+                          alt={customer.logo.alt}
+                          width={customer.logo.width}
+                          height={customer.logo.height}
+                          className="h-10 w-auto max-w-[180px] object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-primary">
+                        <customer.icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                    )}
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-navy">
                       <Building2 className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                       {customer.category}

@@ -39,7 +39,7 @@ const CUSTOMERS: CustomerItem[] = [
     logo: {
       src: '/images/customers/shinde-electricals.png',
       alt: 'Shinde Electricals logo',
-      width: 800,
+      width: 486,
       height: 263,
     },
     summary:

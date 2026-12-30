@@ -10,6 +10,8 @@ export const SITE_INFO = {
   formEndpoint: 'https://formsubmit.co/ajax/enquiry@lnkitinfra.in',
   ogImage: '/images/og-lnkitinfra.png',
   logoPath: '/images/logo.png',
+  logoWebpPath: '/images/logo.webp',
+  logoWebpSrcSet: '/images/logo-180.webp 180w, /images/logo.webp 320w',
   social: {
     instagram: 'https://www.instagram.com/lnk_it_infra/',
     youtube: 'https://www.youtube.com/@LNKITInfra',

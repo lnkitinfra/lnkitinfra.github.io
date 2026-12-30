@@ -19,7 +19,19 @@ function findSsrEntry(dir) {
 }
 
 async function main() {
-  const template = fs.readFileSync(templatePath, 'utf-8');
+  let template = fs.readFileSync(templatePath, 'utf-8');
+  // Inline the small compiled stylesheet to eliminate render-blocking CSS requests
+  template = template.replace(
+    /<link\s+rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/,
+    (match, href) => {
+      const cssFile = path.join(distDir, href.replace(/^\//, ''));
+      if (fs.existsSync(cssFile)) {
+        const css = fs.readFileSync(cssFile, 'utf-8');
+        return `<style>${css}</style>`;
+      }
+      return match;
+    },
+  );
   const ssrEntryUrl = pathToFileURL(findSsrEntry(ssrDir)).href;
   const { renderRoute, getPrerenderRoutes, getSiteDomain } = await import(ssrEntryUrl);
 
@@ -27,11 +39,30 @@ async function main() {
   const domain = getSiteDomain();
   const today = new Date().toISOString().split('T')[0];
 
+  function buildPageHtml(appHtml, headHtml) {
+    // Hoist React 19 SSR image preload links out of #root into <head>
+    const preloadMatch = appHtml.match(/^((?:<link\b[^>]*rel="preload"[^>]*\/?>)+)/);
+    let cleanedAppHtml = appHtml;
+    let hoistedPreloads = '';
+    if (preloadMatch) {
+      cleanedAppHtml = appHtml.slice(preloadMatch[1].length);
+      hoistedPreloads = preloadMatch[1].replace(
+        /<link\b([^>]*href="[^"]*hero-infrastructure[^"]*"[^>]*)\/?>/g,
+        (tag, attrs) =>
+          attrs.includes('fetchpriority')
+            ? tag
+            : `<link${attrs.replace(/\s*\/$/, '')} fetchpriority="high" />`,
+      );
+    }
+    const combinedHead = hoistedPreloads ? `${headHtml}\n    ${hoistedPreloads}` : headHtml;
+    return template
+      .replace('<!--app-head-->', combinedHead)
+      .replace('<!--app-html-->', cleanedAppHtml);
+  }
+
   for (const route of routes) {
     const { appHtml, headHtml } = renderRoute(route);
-    const pageHtml = template
-      .replace('<!--app-head-->', headHtml)
-      .replace('<!--app-html-->', appHtml);
+    const pageHtml = buildPageHtml(appHtml, headHtml);
 
     const outFile =
       route === '/'
@@ -44,9 +75,7 @@ async function main() {
 
   // Generate 404.html for GitHub Pages and Cloudflare fallback
   const notFoundRendered = renderRoute('/not-found-404/');
-  const notFoundHtml = template
-    .replace('<!--app-head-->', notFoundRendered.headHtml)
-    .replace('<!--app-html-->', notFoundRendered.appHtml);
+  const notFoundHtml = buildPageHtml(notFoundRendered.appHtml, notFoundRendered.headHtml);
   fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
 
   // Generate sitemap.xml

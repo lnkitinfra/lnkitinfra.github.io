@@ -29,8 +29,11 @@ import {
   WORKING_PROCESS_STEPS,
 } from '../../data/home';
 import heroInfraImg from '../../assets/images/hero-infrastructure.webp';
+import heroInfraImg640 from '../../assets/images/hero-infrastructure-640.webp';
 import digitalWorkspaceImg from '../../assets/images/digital-workspace.webp';
+import digitalWorkspaceImg640 from '../../assets/images/digital-workspace-640.webp';
 import itEngineerImg from '../../assets/images/it-engineer-support.webp';
+import itEngineerImg640 from '../../assets/images/it-engineer-support-640.webp';
 
 export function HomePage() {
   return (
@@ -93,9 +96,13 @@ export function HomePage() {
               <div className="overflow-hidden rounded-lg border border-slate-700 bg-slate-900">
                 <img
                   src={heroInfraImg}
+                  srcSet={`${heroInfraImg640} 640w, ${heroInfraImg} 1280w`}
+                  sizes="(max-width: 1023px) 100vw, 586px"
                   alt="Structured enterprise server cabinet and Cat6A network rack cabling"
                   width={1280}
                   height={720}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-video w-full object-cover"
                 />
                 <div className="grid grid-cols-3 divide-x divide-slate-800 border-t border-slate-800 bg-slate-950/90 px-4 py-3 text-xs">
@@ -126,10 +133,13 @@ export function HomePage() {
               <div className="overflow-hidden rounded-lg border border-slate-200 bg-surface">
                 <img
                   src="/images/office-engineering.webp"
+                  srcSet="/images/office-engineering-640.webp 640w, /images/office-engineering.webp 960w"
+                  sizes="(max-width: 1023px) 100vw, 590px"
                   alt="Modern corporate office workstations alongside wall-mounted structured network switch cabinets"
                   width={1200}
                   height={675}
                   loading="lazy"
+                  decoding="async"
                   className="aspect-video w-full object-cover"
                 />
               </div>
@@ -271,10 +281,13 @@ export function HomePage() {
               <div className="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-surface">
                 <img
                   src={digitalWorkspaceImg}
+                  srcSet={`${digitalWorkspaceImg640} 640w, ${digitalWorkspaceImg} 1280w`}
+                  sizes="(max-width: 1023px) 100vw, 481px"
                   alt="Desktop workstation showing clean website wireframes and search analytics trend chart"
                   width={1280}
                   height={720}
                   loading="lazy"
+                  decoding="async"
                   className="aspect-video w-full object-cover"
                 />
               </div>
@@ -532,10 +545,13 @@ export function HomePage() {
               <div className="overflow-hidden rounded-lg border border-slate-200 bg-surface">
                 <img
                   src={itEngineerImg}
+                  srcSet={`${itEngineerImg640} 640w, ${itEngineerImg} 1280w`}
+                  sizes="(max-width: 1023px) 100vw, 500px"
                   alt="IT engineer inspecting wall-mounted office network switch cabinet with diagnostic laptop"
                   width={1280}
                   height={720}
                   loading="lazy"
+                  decoding="async"
                   className="aspect-video w-full object-cover"
                 />
                 <div className="border-t border-slate-200 bg-white p-4">

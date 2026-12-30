@@ -15,6 +15,7 @@ import { ServiceCard } from '../../components/ServiceCard/ServiceCard';
 import { SupportRequestForm } from '../../components/Forms/SupportRequestForm';
 import { SUPPORT_SERVICES } from '../../data/support';
 import itEngineerImg from '../../assets/images/it-engineer-support.webp';
+import itEngineerImg640 from '../../assets/images/it-engineer-support-640.webp';
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
@@ -75,9 +76,13 @@ export function ITSupportOverviewPage() {
               <div className="overflow-hidden rounded-lg border border-slate-700 bg-slate-900">
                 <img
                   src={itEngineerImg}
+                  srcSet={`${itEngineerImg640} 640w, ${itEngineerImg} 1280w`}
+                  sizes="(max-width: 1023px) 100vw, 500px"
                   alt="IT engineer verifying network switch ports with a laptop"
                   width={1280}
                   height={720}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-video w-full object-cover"
                 />
               </div>

@@ -84,9 +84,12 @@ export function AboutPage() {
             <div className="overflow-hidden rounded-lg border border-slate-200 bg-surface">
               <img
                 src="/images/office-engineering.webp"
+                srcSet="/images/office-engineering-640.webp 640w, /images/office-engineering.webp 960w"
+                sizes="(max-width: 1023px) 100vw, 590px"
                 alt="Corporate office desks and wall-mounted structured network switch cabinets"
                 width={1200}
                 height={675}
+                decoding="async"
                 className="aspect-video w-full object-cover"
               />
             </div>

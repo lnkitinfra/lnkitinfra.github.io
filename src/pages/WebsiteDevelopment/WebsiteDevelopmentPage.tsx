@@ -19,6 +19,7 @@ import { FAQAccordion } from '../../components/FAQ/FAQAccordion';
 import { CTASection } from '../../components/CTA/CTASection';
 import { FAQSchemaItem } from '../../utils/seo';
 import digitalWorkspaceImg from '../../assets/images/digital-workspace.webp';
+import digitalWorkspaceImg640 from '../../assets/images/digital-workspace-640.webp';
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
@@ -180,9 +181,13 @@ export function WebsiteDevelopmentPage() {
               <div className="overflow-hidden rounded-lg border border-slate-700 bg-slate-900">
                 <img
                   src={digitalWorkspaceImg}
+                  srcSet={`${digitalWorkspaceImg640} 640w, ${digitalWorkspaceImg} 1280w`}
+                  sizes="(max-width: 1023px) 100vw, 590px"
                   alt="Desktop monitor displaying clean UI wireframes and search analytics line graph"
                   width={1280}
                   height={720}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-video w-full object-cover"
                 />
               </div>

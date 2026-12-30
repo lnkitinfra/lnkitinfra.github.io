@@ -14,10 +14,14 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <Link to="/" className="inline-block bg-white rounded-md px-3 py-1.5">
               <img
-                src={SITE_INFO.logoPath}
+                src={SITE_INFO.logoWebpPath}
+                srcSet={SITE_INFO.logoWebpSrcSet}
+                sizes="140px"
                 alt="LNK IT INFRA"
                 width={140}
                 height={32}
+                loading="lazy"
+                decoding="async"
                 className="h-8 w-auto object-contain"
               />
             </Link>

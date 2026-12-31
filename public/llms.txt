@@ -1,0 +1,72 @@
+# LNK IT INFRA
+
+> LNK IT INFRA is a corporate IT infrastructure, business automation, software customization, website development, IT technical support, and digital marketing company based in Pune, Maharashtra, serving Pune city areas, Maharashtra cities, Gujarat, Karnataka, Telangana, Andhra Pradesh, and pan-India businesses.
+
+## Official Company & Contact Details
+- **Brand Name:** LNK IT INFRA
+- **Website:** https://www.lnkitinfra.in/
+- **Sitemap:** https://www.lnkitinfra.in/sitemap.xml
+- **Phone / WhatsApp:** +91 7796852335
+- **Email:** enquiry@lnkitinfra.in
+- **Primary Location:** Pune, Maharashtra, India
+- **Service Coverage:**
+  - **Pune & PCMC Areas:** Onsite IT infrastructure, LAN cabling, networking, CCTV, biometric systems, and IT AMC across Pune city, Pimpri-Chinchwad, Hinjewadi, Baner, Wakad, Kharadi, Hadapsar, Chakan, and Bhosari.
+  - **Maharashtra Cities:** Project deployments and technical support across Mumbai, Navi Mumbai, Thane, Nashik, Nagpur, Chhatrapati Sambhajinagar, Kolhapur, Satara, and Solapur.
+  - **West & South India:** Multi-branch IT infrastructure, servers, security, and business technology rollouts across Maharashtra, Gujarat, Karnataka, Telangana, and Andhra Pradesh.
+  - **All India:** Website development, custom web applications, workflow automation, digital marketing (SEO, Google Ads, GEO, AIO), software licensing, and remote IT helpdesk across India.
+
+## Core Pages
+- [Home](https://www.lnkitinfra.in/): Overview of LNK IT INFRA services, methodology, service coverage, and FAQs.
+- [About Us](https://www.lnkitinfra.in/about-us/): Company background, operating principles, six core practice areas, and service coverage.
+- [Business Solutions](https://www.lnkitinfra.in/business-solutions/): Business process consulting, digital transformation, workflow automation, software implementation, and API integration.
+- [Website Development](https://www.lnkitinfra.in/website-development/): Custom corporate websites, product catalogues, hosting, SSL security, maintenance, and enquiry form integration.
+- [Our Customers](https://www.lnkitinfra.in/customers/): Client roster including Shinde Electricals, SKS Engineering Solutions, Laptop Fixers, and Mac Apple Repair.
+- [Contact Us](https://www.lnkitinfra.in/contact-us/): Direct phone, email, WhatsApp, and project requirement enquiry form.
+- [Privacy Policy](https://www.lnkitinfra.in/privacy-policy/): Data handling and website privacy policy.
+
+## IT Infrastructure & Technology Solutions
+- [Solutions Overview](https://www.lnkitinfra.in/solutions/): Complete overview of all 11 IT infrastructure and software capabilities.
+- [EPBX Intercommunication](https://www.lnkitinfra.in/solutions/epbx-intercommunication/): Office voice, IVR auto-attendant, and hybrid IP-PBX intercom systems.
+- [Networking Solutions](https://www.lnkitinfra.in/solutions/networking-solutions/): Managed switching, VLAN segmentation, dual-ISP failover, and commercial Wi-Fi.
+- [IT Security Solutions](https://www.lnkitinfra.in/solutions/it-security/): Perimeter firewalls, encrypted VPNs, and endpoint protection.
+- [Structured LAN Cabling](https://www.lnkitinfra.in/solutions/structured-lan-cabling/): Cat6/Cat6A copper cabling, fiber uplinks, racks, and patch management.
+- [Server Management](https://www.lnkitinfra.in/solutions/server-management/): Server provisioning, RAID storage, directory policies, patching, and monitoring.
+- [Data Backup Solutions](https://www.lnkitinfra.in/solutions/data-backup/): Automated 3-2-1 backups and disaster recovery planning.
+- [CCTV Surveillance Systems](https://www.lnkitinfra.in/solutions/cctv-surveillance/): Commercial IP cameras, PoE switching, NVR storage, and secure remote viewing.
+- [Biometric Attendance](https://www.lnkitinfra.in/solutions/biometric-attendance/): Facial, fingerprint, and RFID time-attendance systems.
+- [Web Application Customization](https://www.lnkitinfra.in/solutions/web-application-customization/): Tailored internal portals and custom web modules.
+- [Business Automation](https://www.lnkitinfra.in/solutions/business-automation/): Automated approval, CRM, enquiry routing, and reporting workflows.
+- [Software Solutions](https://www.lnkitinfra.in/solutions/software-solutions/): Business application setup and cross-system integration.
+
+## Digital Marketing & Search Architecture
+- [Digital Marketing Overview](https://www.lnkitinfra.in/digital-marketing/): Full-funnel digital marketing programs built on technical clarity.
+- [SEO Management](https://www.lnkitinfra.in/digital-marketing/seo-management/): Technical crawl health, Core Web Vitals, on-page SEO, and Search Console hygiene.
+- [Google Ads & PPC](https://www.lnkitinfra.in/digital-marketing/google-ads/): Intent-matched search and display campaign management.
+- [Social Media Marketing](https://www.lnkitinfra.in/digital-marketing/social-media-marketing/): Organic brand positioning and corporate social consistency.
+- [Content Marketing](https://www.lnkitinfra.in/digital-marketing/content-marketing/): Authoritative technical and B2B buyer documentation.
+- [Local SEO](https://www.lnkitinfra.in/digital-marketing/local-seo/): Regional search visibility, Google Business Profile alignment, and directory consistency.
+- [Website Design & CRO](https://www.lnkitinfra.in/digital-marketing/website-design/): Conversion-focused user journeys and landing pages.
+- [Video Marketing](https://www.lnkitinfra.in/digital-marketing/video-marketing/): Product explainers and corporate video distribution.
+- [GEO Optimization](https://www.lnkitinfra.in/digital-marketing/geo-optimization/): Generative Engine Optimization for AI search surfaces without misleading ranking guarantees.
+- [AI Search Optimization (AIO)](https://www.lnkitinfra.in/digital-marketing/ai-search-optimization/): Entity clarity, semantic HTML, and structured data for AI discovery.
+- [Email Marketing](https://www.lnkitinfra.in/digital-marketing/email-marketing/): Structured B2B newsletters and lifecycle sequences.
+- [E-commerce Marketing](https://www.lnkitinfra.in/digital-marketing/ecommerce-marketing/): Catalog discoverability and shopping feed structure.
+- [Analytics & Reporting](https://www.lnkitinfra.in/digital-marketing/analytics-reporting/): GA4 measurement, conversion tracking, and Search Console reporting.
+- [Digital PR](https://www.lnkitinfra.in/digital-marketing/digital-pr/): Brand mentions and industry placements.
+- [Website Automation](https://www.lnkitinfra.in/digital-marketing/website-automation/): Form routing, CRM webhooks, and automated enquiry workflows.
+
+## Products & Software
+- [Products Overview](https://www.lnkitinfra.in/products/): Business hardware provisioning, software licensing, customization, and lifecycle support.
+- [IT Infrastructure Hardware](https://www.lnkitinfra.in/products/it-infrastructure/): Servers, routers, switches, firewalls, CCTV, and business workstations.
+- [Software Solutions](https://www.lnkitinfra.in/products/software-solutions/): Business productivity suites, endpoint security, and management tools.
+- [Software Customization](https://www.lnkitinfra.in/products/software-customization/): API integrations, workflow configuration, and custom modules.
+- [Product Support](https://www.lnkitinfra.in/products/support/): Installation, configuration, and ongoing lifecycle assistance.
+
+## IT Technical Support
+- [IT Support Overview](https://www.lnkitinfra.in/it-support/): Support models and direct IT Support Request Form.
+- [IT Infrastructure Checkup](https://www.lnkitinfra.in/it-support/it-infrastructure-checkup/): Diagnostic audits of network racks, cabling, firewalls, servers, and backups.
+- [Software Licensing](https://www.lnkitinfra.in/it-support/software-licensing/): Compliant business and endpoint software licensing governance.
+- [Computer Sales & Support](https://www.lnkitinfra.in/it-support/computer-sales-support/): Business workstations, laptops, upgrades, and hardware maintenance.
+- [IT Infrastructure on Rent](https://www.lnkitinfra.in/it-support/it-infrastructure-rental/): Short-term and project-based hardware rentals.
+- [IT AMC Services](https://www.lnkitinfra.in/it-support/it-amc-services/): Annual Maintenance Contracts for predictable office IT uptime.
+- [Onsite & Offsite Support](https://www.lnkitinfra.in/it-support/onsite-offsite-support/): Remote helpdesk and dispatched field engineering.

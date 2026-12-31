@@ -22,6 +22,7 @@ import { SEO } from '../../components/SEO/SEO';
 import { CTASection } from '../../components/CTA/CTASection';
 import { FAQAccordion } from '../../components/FAQ/FAQAccordion';
 import { ServiceCard } from '../../components/ServiceCard/ServiceCard';
+import { ServiceCoverageSection } from '../../components/ServiceCoverage/ServiceCoverageSection';
 import {
   HOME_FAQS,
   INDUSTRIES_SERVED,
@@ -39,8 +40,8 @@ export function HomePage() {
   return (
     <>
       <SEO
-        title="LNK IT INFRA | IT Infrastructure, Business Automation, Web Development & Digital Marketing"
-        description="LNK IT INFRA helps businesses manage IT infrastructure, network security, software customization, website development, IT support, and digital marketing."
+        title="LNK IT INFRA | IT Infrastructure, Web & Digital Solutions in Pune & India"
+        description="LNK IT INFRA provides IT infrastructure, network security, business automation, website development, IT AMC support, and digital marketing across Pune, Maharashtra, Gujarat, Karnataka, Telangana, Andhra Pradesh & India."
         path="/"
         faqs={HOME_FAQS}
       />
@@ -646,7 +647,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 13. FAQs */}
+      {/* 13. Service Coverage */}
+      <ServiceCoverageSection variant="white" />
+
+      {/* 14. FAQs */}
       <FAQAccordion items={HOME_FAQS} eyebrow="Common Questions" />
 
       {/* 14. Contact CTA */}

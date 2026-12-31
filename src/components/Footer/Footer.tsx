@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, Globe } from 'lucide-react';
+import { Phone, Mail, Globe, MapPin } from 'lucide-react';
 import { FOOTER_COLUMNS } from '../../data/navigation';
-import { SITE_INFO } from '../../data/site';
+import { SITE_INFO, SERVICE_COVERAGE } from '../../data/site';
 
 export function Footer() {
   const year = 2026;
@@ -55,6 +55,10 @@ export function Footer() {
                   <Globe className="h-4 w-4 text-cyanBrand" aria-hidden="true" />
                   www.lnkitinfra.in
                 </a>
+              </li>
+              <li className="flex items-start gap-2 text-slate-300">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyanBrand" aria-hidden="true" />
+                <span>{SERVICE_COVERAGE.summary}</span>
               </li>
             </ul>
           </div>

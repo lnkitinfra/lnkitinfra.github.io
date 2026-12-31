@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import { SITE_INFO, buildCanonicalUrl } from '../data/site';
+import { SITE_INFO, SERVICE_COVERAGE, buildCanonicalUrl } from '../data/site';
 
 export interface BreadcrumbItem {
   name: string;
@@ -35,18 +35,29 @@ export const SeoContext = createContext<{ setSeo?: (props: SeoProps) => void }>(
 export function buildOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': `${SITE_INFO.domain}/#organization`,
     name: SITE_INFO.brandName,
     url: SITE_INFO.domain,
     logo: `${SITE_INFO.domain}${SITE_INFO.logoPath}`,
     email: SITE_INFO.email,
     telephone: SITE_INFO.phoneDisplay,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: SERVICE_COVERAGE.primaryCity,
+      addressRegion: SERVICE_COVERAGE.primaryState,
+      addressCountry: SERVICE_COVERAGE.countryCode,
+    },
+    areaServed: SERVICE_COVERAGE.areasServedSchema.map((name) => ({
+      '@type': 'Place',
+      name,
+    })),
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: SITE_INFO.phoneDisplay,
       email: SITE_INFO.email,
       contactType: 'customer service',
+      areaServed: SERVICE_COVERAGE.countryCode,
     },
     sameAs: [SITE_INFO.social.instagram, SITE_INFO.social.youtube],
   };
@@ -90,6 +101,7 @@ export function buildSchemas(props: SeoProps): Record<string, unknown>[] {
       description: props.serviceSchema.description,
       serviceType: props.serviceSchema.serviceType,
       url: canonicalUrl,
+      areaServed: SERVICE_COVERAGE.areasServedSchema,
       provider: {
         '@id': `${SITE_INFO.domain}/#organization`,
       },

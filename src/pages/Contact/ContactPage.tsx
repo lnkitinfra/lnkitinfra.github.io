@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, Globe, MessageSquare, LifeBuoy } from 'lucide-react';
+import { Phone, Mail, Globe, MapPin, MessageSquare, LifeBuoy } from 'lucide-react';
 import { SEO } from '../../components/SEO/SEO';
 import { Breadcrumbs } from '../../components/Breadcrumbs/Breadcrumbs';
 import { EnquiryForm } from '../../components/Forms/EnquiryForm';
-import { SITE_INFO, buildWhatsAppUrl } from '../../data/site';
+import { SITE_INFO, SERVICE_COVERAGE, buildWhatsAppUrl } from '../../data/site';
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
@@ -14,8 +14,8 @@ export function ContactPage() {
   return (
     <>
       <SEO
-        title="Contact LNK IT INFRA | Enquiries & Technical Consultation"
-        description="Contact LNK IT INFRA at +91 7796852335 or enquiry@lnkitinfra.in for IT infrastructure, business automation, software, website development, and digital marketing."
+        title="Contact LNK IT INFRA | Pune, Maharashtra & All India"
+        description="Contact LNK IT INFRA at +91 7796852335 or enquiry@lnkitinfra.in for IT infrastructure, business automation, software, website development, and digital marketing in Pune, Maharashtra, Gujarat, Karnataka, Telangana, Andhra Pradesh & India."
         path="/contact-us/"
         breadcrumbs={breadcrumbs}
       />
@@ -76,6 +76,16 @@ export function ContactPage() {
                       <a href={SITE_INFO.domain} className="font-semibold text-navy hover:text-primary">
                         https://www.lnkitinfra.in
                       </a>
+                    </dd>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Service Coverage</dt>
+                    <dd className="mt-0.5 font-medium text-ink">
+                      {SERVICE_COVERAGE.summary}
                     </dd>
                   </div>
                 </div>

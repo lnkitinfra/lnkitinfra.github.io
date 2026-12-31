@@ -119,8 +119,8 @@ export function BusinessSolutionsPage() {
   return (
     <>
       <SEO
-        title="Business Solutions & Process Automation | LNK IT INFRA"
-        description="Business process consulting, digital transformation, workflow automation, software implementation, application customization, and technology integration."
+        title="Business Solutions & Process Automation in Pune & India | LNK IT INFRA"
+        description="Business process consulting, digital transformation, workflow automation, software implementation, application customization, and technology integration across Pune, Maharashtra & All India."
         path="/business-solutions/"
         breadcrumbs={breadcrumbs}
         serviceSchema={{

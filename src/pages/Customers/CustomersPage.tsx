@@ -113,8 +113,8 @@ export function CustomersPage() {
   return (
     <>
       <SEO
-        title="Our Customers | LNK IT INFRA"
-        description="Explore businesses supported by LNK IT INFRA, including Shinde Electricals, SKS Engineering Solutions, Laptop Fixers, and Mac Apple Repair."
+        title="Our Customers in Pune, Maharashtra & India | LNK IT INFRA"
+        description="Explore businesses supported by LNK IT INFRA across Pune, Maharashtra & India, including Shinde Electricals, SKS Engineering Solutions, Laptop Fixers, and Mac Apple Repair."
         path="/customers/"
         breadcrumbs={breadcrumbs}
       />

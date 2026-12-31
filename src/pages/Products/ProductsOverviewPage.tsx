@@ -21,8 +21,8 @@ export function ProductsOverviewPage() {
   return (
     <>
       <SEO
-        title="IT Products, Software & Lifecycle Support | LNK IT INFRA"
-        description="Explore business-grade IT infrastructure hardware, software solutions, custom software modules, and installation & maintenance support from LNK IT INFRA."
+        title="IT Products, Software & Support in Pune, Maharashtra & India | LNK IT INFRA"
+        description="Business-grade IT infrastructure hardware, software solutions, custom software modules, and installation & maintenance support across Pune, Maharashtra, Gujarat, Karnataka, Telangana, Andhra Pradesh & India."
         path="/products/"
         breadcrumbs={breadcrumbs}
       />

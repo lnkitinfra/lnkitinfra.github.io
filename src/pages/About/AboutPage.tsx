@@ -3,6 +3,7 @@ import { ArrowRight, ShieldCheck, FileText, Cpu, Users } from 'lucide-react';
 import { SEO } from '../../components/SEO/SEO';
 import { Breadcrumbs } from '../../components/Breadcrumbs/Breadcrumbs';
 import { CTASection } from '../../components/CTA/CTASection';
+import { ServiceCoverageSection } from '../../components/ServiceCoverage/ServiceCoverageSection';
 import { SITE_INFO } from '../../data/site';
 
 const breadcrumbs = [
@@ -47,8 +48,8 @@ export function AboutPage() {
   return (
     <>
       <SEO
-        title="About LNK IT INFRA | IT Infrastructure, Software & Digital Solutions"
-        description="Learn how LNK IT INFRA helps organizations build dependable IT infrastructure, automate workflows, develop fast websites, and strengthen online visibility."
+        title="About LNK IT INFRA | IT, Software & Digital Solutions in Pune & India"
+        description="Learn how LNK IT INFRA helps businesses in Pune, Maharashtra, Gujarat, Karnataka, Telangana, Andhra Pradesh & across India build dependable IT infrastructure, websites, and digital visibility."
         path="/about-us/"
         breadcrumbs={breadcrumbs}
       />
@@ -202,6 +203,8 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+      <ServiceCoverageSection variant="white" />
 
       <CTASection variant="navy" />
     </>

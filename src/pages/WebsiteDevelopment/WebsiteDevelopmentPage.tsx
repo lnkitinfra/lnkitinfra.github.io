@@ -134,8 +134,8 @@ export function WebsiteDevelopmentPage() {
   return (
     <>
       <SEO
-        title="Corporate Website Design & Development | LNK IT INFRA"
-        description="Custom corporate websites, business web design, product catalogue websites, hosting, SSL security, maintenance, and enquiry form integration by LNK IT INFRA."
+        title="Corporate Website Design & Development in Pune & India | LNK IT INFRA"
+        description="Custom corporate websites, business web design, product catalogues, hosting, SSL security, maintenance, and enquiry integration in Pune, Maharashtra & across India."
         path="/website-development/"
         breadcrumbs={breadcrumbs}
         serviceSchema={{

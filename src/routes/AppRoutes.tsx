@@ -17,6 +17,56 @@ import { CustomersPage } from '../pages/Customers/CustomersPage';
 import { PrivacyPolicyPage } from '../pages/Privacy/PrivacyPolicyPage';
 import { NotFoundPage } from '../pages/NotFound/NotFoundPage';
 
+const LEGACY_REDIRECTS: Array<[string, string]> = [
+  ['/about', '/about-us/'],
+  ['/about/', '/about-us/'],
+  ['/contact', '/contact-us/'],
+  ['/contact/', '/contact-us/'],
+  ['/home', '/'],
+  ['/home/', '/'],
+  ['/website-redesign', '/website-development/'],
+  ['/website-redesign/', '/website-development/'],
+  ['/business-website-design', '/website-development/'],
+  ['/business-website-design/', '/website-development/'],
+  ['/custom-website-development', '/solutions/web-application-customization/'],
+  ['/custom-website-development/', '/solutions/web-application-customization/'],
+  ['/landing-page-development', '/digital-marketing/website-design/'],
+  ['/landing-page-development/', '/digital-marketing/website-design/'],
+  ['/hardware', '/products/it-infrastructure/'],
+  ['/hardware/', '/products/it-infrastructure/'],
+  ['/services', '/solutions/'],
+  ['/services/', '/solutions/'],
+  ['/services/cabling', '/solutions/structured-lan-cabling/'],
+  ['/services/cabling/', '/solutions/structured-lan-cabling/'],
+  ['/services/wifi', '/solutions/networking-solutions/'],
+  ['/services/wifi/', '/solutions/networking-solutions/'],
+  ['/services/firewall', '/solutions/it-security/'],
+  ['/services/firewall/', '/solutions/it-security/'],
+  ['/services/datacenter', '/solutions/server-management/'],
+  ['/services/datacenter/', '/solutions/server-management/'],
+  ['/services/cctv', '/solutions/cctv-surveillance/'],
+  ['/services/cctv/', '/solutions/cctv-surveillance/'],
+  ['/services/biometrics', '/solutions/biometric-attendance/'],
+  ['/services/biometrics/', '/solutions/biometric-attendance/'],
+  ['/services/*', '/solutions/'],
+  ['/our-clients', '/customers/'],
+  ['/our-clients/', '/customers/'],
+  ['/case-studies', '/customers/'],
+  ['/case-studies/', '/customers/'],
+  ['/amc', '/it-support/it-amc-services/'],
+  ['/amc/', '/it-support/it-amc-services/'],
+  ['/portfolio/sks-engineering-solutions', '/customers/'],
+  ['/portfolio/sks-engineering-solutions/', '/customers/'],
+  ['/portfolio/laptop-fixers', '/customers/'],
+  ['/portfolio/laptop-fixers/', '/customers/'],
+  ['/portfolio/shinde-electricals', '/customers/'],
+  ['/portfolio/shinde-electricals/', '/customers/'],
+  ['/portfolio/shinde-groups', '/customers/'],
+  ['/portfolio/shinde-groups/', '/customers/'],
+  ['/portfolio/*', '/solutions/'],
+  ['/blog/*', '/digital-marketing/content-marketing/'],
+];
+
 export function AppRoutes() {
   return (
     <MainLayout>
@@ -61,20 +111,9 @@ export function AppRoutes() {
         <Route path="/privacy-policy/" element={<PrivacyPolicyPage />} />
 
         {/* Legacy redirects */}
-        <Route path="/about" element={<Navigate to="/about-us/" replace />} />
-        <Route path="/about/" element={<Navigate to="/about-us/" replace />} />
-        <Route path="/contact" element={<Navigate to="/contact-us/" replace />} />
-        <Route path="/contact/" element={<Navigate to="/contact-us/" replace />} />
-        <Route path="/website-redesign" element={<Navigate to="/website-development/" replace />} />
-        <Route path="/website-redesign/" element={<Navigate to="/website-development/" replace />} />
-        <Route path="/business-website-design" element={<Navigate to="/website-development/" replace />} />
-        <Route path="/business-website-design/" element={<Navigate to="/website-development/" replace />} />
-        <Route path="/custom-website-development" element={<Navigate to="/solutions/web-application-customization/" replace />} />
-        <Route path="/custom-website-development/" element={<Navigate to="/solutions/web-application-customization/" replace />} />
-        <Route path="/landing-page-development" element={<Navigate to="/digital-marketing/website-design/" replace />} />
-        <Route path="/landing-page-development/" element={<Navigate to="/digital-marketing/website-design/" replace />} />
-        <Route path="/portfolio/*" element={<Navigate to="/solutions/" replace />} />
-        <Route path="/blog/*" element={<Navigate to="/digital-marketing/content-marketing/" replace />} />
+        {LEGACY_REDIRECTS.map(([from, to]) => (
+          <Route key={from} path={from} element={<Navigate to={to} replace />} />
+        ))}
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

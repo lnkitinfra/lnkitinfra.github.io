@@ -75,6 +75,12 @@ const CUSTOMERS: CustomerItem[] = [
     name: 'Mac Apple Repair',
     category: 'Apple Device & Specialist Repair',
     icon: Wrench,
+    logo: {
+      src: '/images/customers/laptop-fixers.webp',
+      alt: 'Mac Apple Repair logo',
+      width: 160,
+      height: 139,
+    },
     summary:
       'Strengthening online discoverability, structured web presence, and technical operations support.',
   },

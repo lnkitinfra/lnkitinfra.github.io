@@ -35,8 +35,8 @@ export function ITSupportOverviewPage() {
   return (
     <>
       <SEO
-        title="IT Technical Support, AMC, Checkups & Rentals | LNK IT INFRA"
-        description="Comprehensive IT support services from LNK IT INFRA: IT infrastructure checkup, software licensing, computer sales & support, hardware rental, IT AMC, and onsite/remote helpdesk."
+        title="IT Technical Support, AMC & Rentals in Pune & Maharashtra | LNK IT INFRA"
+        description="IT support services from LNK IT INFRA across Pune, Maharashtra, Gujarat, Karnataka, Telangana, Andhra Pradesh & India: infrastructure checkups, licensing, hardware sales & rentals, IT AMC, and onsite/remote helpdesk."
         path="/it-support/"
         breadcrumbs={breadcrumbs}
       />

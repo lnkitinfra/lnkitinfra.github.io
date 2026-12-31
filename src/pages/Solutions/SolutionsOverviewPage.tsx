@@ -61,8 +61,8 @@ export function SolutionsOverviewPage() {
   return (
     <>
       <SEO
-        title="IT Infrastructure & Technology Solutions | LNK IT INFRA"
-        description="Explore all 11 IT solutions from LNK IT INFRA: networking, IT security, structured LAN cabling, servers, backups, CCTV, biometrics, EPBX, automation, and software."
+        title="IT Infrastructure & Technology Solutions in Pune & India | LNK IT INFRA"
+        description="Explore all 11 IT solutions from LNK IT INFRA across Pune, Maharashtra, Gujarat, Karnataka, Telangana, Andhra Pradesh & India: networking, IT security, LAN cabling, servers, backups, CCTV, biometrics, EPBX & automation."
         path="/solutions/"
         breadcrumbs={breadcrumbs}
       />

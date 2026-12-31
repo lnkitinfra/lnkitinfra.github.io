@@ -65,8 +65,8 @@ export function DigitalMarketingOverviewPage() {
   return (
     <>
       <SEO
-        title="Digital Marketing, SEO, Google Ads, GEO & AIO Services | LNK IT INFRA"
-        description="Structured digital marketing services from LNK IT INFRA: technical SEO, Google Ads PPC, social media, content, local SEO, CRO, video, GEO, and AI Search Optimization."
+        title="Digital Marketing, SEO, Google Ads, GEO & AIO in Pune & India | LNK IT INFRA"
+        description="Structured digital marketing services across Pune, Maharashtra & India: technical SEO, Google Ads PPC, social media, content, local SEO, CRO, video, GEO, and AI Search Optimization."
         path="/digital-marketing/"
         breadcrumbs={breadcrumbs}
       />
